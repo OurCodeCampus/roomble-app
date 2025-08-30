@@ -1,0 +1,142 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+  body {
+    background: #f0f4f8;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero {
+    background: url("/images/term-banner.jpg") center/cover no-repeat;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+    position: relative;
+    animation: fadeIn 1.5s ease-in;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .hero h1 {
+    position: relative;
+    font-size: 3rem;
+    z-index: 1;
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 20px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 200, 0, 0.2);
+    border-radius: 50%;
+    top: -50px;
+    right: -50px;
+    z-index: 0;
+  }
+
+  h2 {
+    color: #333;
+    margin-bottom: 15px;
+  }
+
+  ol li {
+    margin: 15px 0;
+    line-height: 1.6;
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  ol li:hover {
+    transform: translateX(5px);
+    color: #ff8c00;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 2rem;
+    }
+    .container {
+      margin: 20px;
+      padding: 15px;
+    }
+  }
+</style>
+
+<div class="hero">
+  <h1>Terms & Conditions</h1>
+</div>
+
+<div class="container">
+  <div class="card">
+    <p>
+      Welcome to Wanderlust! By accessing or using our website, you agree to
+      comply with the following terms and conditions:
+    </p>
+
+    <ol>
+      <li>You must be at least 18 years old to use this website.</li>
+      <li>
+        All content provided by users must be accurate, lawful, and not infringe
+        on others' rights.
+      </li>
+      <li>
+        Maintain the confidentiality of your account and notify us immediately
+        if unauthorized access occurs.
+      </li>
+      <li>
+        Wanderlust is not responsible for any loss or damage resulting from the
+        use of this website.
+      </li>
+      <li>
+        We reserve the right to modify or terminate services at any time without
+        prior notice.
+      </li>
+    </ol>
+
+    <p>
+      By using this website, you agree to these terms. If you do not agree,
+      please do not use Wanderlust.
+    </p>
+  </div>
+</div>

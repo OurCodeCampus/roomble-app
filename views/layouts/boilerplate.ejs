@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="keywords"
+      content="wanderlust travel, travel inspiration, adventure travel, solo travel, backpacking, explore the world, travel guides, bucket list destinations, digital nomad, global adventures, cultural immersion, uncommon journeys"
+    />
+    <meta
+      name="description"
+      content="Fuel your wanderlust with Roomble. Discover unique travel guides, itineraries, and inspiration to plan your next adventure and explore the world's hidden gems."
+    />
+    <link rel="canonical" href="https://www.roomble.com" />
+    <meta
+      property="og:title"
+      content="Roomble: Your Guide to Wanderlust & Adventure"
+    />
+    <meta
+      property="og:description"
+      content="Fuel your wanderlust with Roomble. Discover unique travel guides, itineraries, and inspiration to plan your next adventure and explore the world's hidden gems."
+    />
+    <meta
+      property="og:image"
+      content="https://www.roomble.com/images/travel-adventure-image.jpg"
+    />
+    <meta property="og:url" content="https://www.roomble.com" />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Roomble: Your Guide to Wanderlust & Adventure"
+    />
+    <meta
+      name="twitter:description"
+      content="Fuel your wanderlust with Roomble. Discover unique travel guides, itineraries, and inspiration to plan your next adventure and explore the world's hidden gems."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.roomble.com/images/travel-adventure-image.jpg"
+    />
+    <meta http-equiv="Content-Security-Policy" content="media-src 'self'" />
+    <meta name="author" content="suraj kumar sharma" />
+    <meta name="robots" content="index, follow" />
+    <title>Roomble</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/rating.css" />
+    <link rel="shortcut icon" href="/images/logo-img.png" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      /* Loader CSS */
+      #loading {
+        display: none; /* default hidden */
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 9999;
+        width: 48px;
+        height: 48px;
+      }
+      #loading::before,
+      #loading::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 48em;
+        height: 48em;
+        background-image: radial-gradient(circle 10px, #fff 100%, transparent 0),
+          radial-gradient(circle 10px, #fe6100 100%, transparent 0),
+          radial-gradient(circle 10px, #fe6100 100%, transparent 0),
+          radial-gradient(circle 10px, #fe6100 100%, transparent 0),
+          radial-gradient(circle 10px, #fe6100 100%, transparent 0),
+          radial-gradient(circle 10px, #fe6100 100%, transparent 0),
+          radial-gradient(circle 10px, #fe6100 100%, transparent 0),
+          radial-gradient(circle 10px, #fe6100 100%, transparent 0);
+        background-position: 0em -18em, 0em 18em, 18em 0em, -18em 0em,
+          13em -13em, -13em -13em, 13em 13em, -13em 13em;
+        background-repeat: no-repeat;
+        font-size: 0.5px;
+        border-radius: 50%;
+        animation: blast 1s ease-in infinite;
+      }
+      #loading::after {
+        font-size: 1px;
+        background: #fff;
+        animation: bounce 1s ease-in infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          font-size: 0.75px;
+        }
+        50% {
+          font-size: 1.5px;
+        }
+      }
+      @keyframes blast {
+        0%,
+        40% {
+          font-size: 0.5px;
+        }
+        70% {
+          opacity: 1;
+          font-size: 4px;
+        }
+        100% {
+          font-size: 6px;
+          opacity: 0;
+        }
+      }
+      #mainContent {
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Loader -->
+    <div id="loading"></div>
+    <audio
+      id="doneSound"
+      src="/audio/done.mp3"
+      preload="auto"
+      type="audio/mpeg"
+    ></audio>
+    <!-- Main content -->
+    <div id="mainContent" style="display: none">
+      <%- include("../includes/header.ejs") %>
+      <div class="container"><%- body %></div>
+      <%- include("../includes/footer.ejs") %>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+
+    <script>
+      const firstVisit = localStorage.getItem("firstVisit")
+      const loader = document.getElementById("loading")
+      const mainContent = document.getElementById("mainContent")
+      const doneSound = document.getElementById("doneSound")
+
+      if (!firstVisit) {
+        // Show loader
+        loader.style.display = "block"
+        mainContent.style.display = "none"
+
+        setTimeout(() => {
+          loader.style.display = "none"
+          mainContent.style.display = "block"
+
+          // Try to play sound automatically
+          doneSound.play().catch((err) => {
+            console.log("Autoplay blocked by browser:", err)
+          })
+
+          localStorage.setItem("firstVisit", "true")
+        }, 3000)
+      } else {
+        // Directly show main content
+        loader.style.display = "none"
+        mainContent.style.display = "block"
+      }
+    </script>
+  </body>
+</html>

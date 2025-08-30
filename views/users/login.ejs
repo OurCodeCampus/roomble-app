@@ -1,0 +1,39 @@
+<% layout("/layouts/boilerplate")%>
+
+<body>
+  <div class="form-wrapper">
+    <%- include("../includes/messageShow.ejs")%>
+
+    <h2>Login User</h2>
+    <form action="/login" method="POST">
+      <div class="form-control">
+        <label for="userEmail">Email</label>
+        <input
+          type="email"
+          name="email"
+          id="userEmail"
+          placeholder="user@gmail.com"
+          required
+          autocomplete="off"
+        />
+      </div>
+      <div class="form-control">
+        <label for="userPass">Password</label>
+        <input
+          type="password"
+          name="password"
+          id="userPass"
+          placeholder="password"
+          required
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-btn-container">
+        <button class="form-btn scaler-button glow-button">login</button>
+        <a href="/signup" class="form-btn scaler-button glow-button">Signup</a>
+      </div>
+    </form>
+    <div class="login-temp"></div>
+  </div>
+</body>

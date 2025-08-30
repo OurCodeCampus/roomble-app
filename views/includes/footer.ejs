@@ -1,0 +1,114 @@
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const themBtn = document.getElementById("toggle-theme-btn")
+    const root = document.documentElement
+
+    //header
+    window.addEventListener("scroll", function () {
+      const header = document.querySelector(".header")
+
+      if (window.scrollY > 300) {
+        // 200px = 20rem (approx)
+        header.classList.add("sticky")
+      } else {
+        header.classList.remove("sticky")
+      }
+    })
+
+    const links = document.querySelectorAll(".nav-list .nav-link")
+    links.forEach((link) => {
+      if (link.href === window.location.href) {
+        link.classList.add("active")
+      }
+    })
+
+    // hide show menu bar
+    const hideHamburgerMenu = document.querySelector(".hamburger-hide-btn")
+    const showHamburgerMenu = document.querySelector(".hamburger-show-btn")
+    const hamburgerMenu = document.querySelector(".hamburger")
+
+    showHamburgerMenu.addEventListener("click", (event) => {
+      event.preventDefault()
+      hamburgerMenu.style.transform = "translateX(0%)"
+    })
+    hideHamburgerMenu.addEventListener("click", (event) => {
+      event.preventDefault()
+      hamburgerMenu.style.transform = "translateX(-100%)"
+    })
+
+    // themes object
+    const themes = {
+      light: {
+        "--bg-clr": "#fcf7f7",
+        "--bg-s-clr": "#eceaf2",
+        "--primary-clr": "#111",
+        "--secondary-clr": "#1b1919",
+        "--main-clr": "#23cb56",
+        "--hover-clr": "#eadede",
+        "--border-clr": "#d0bebe",
+      },
+      dark: {
+        "--bg-clr": "#0d0b13",
+        "--bg-s-clr": "#15121e",
+        "--primary-clr": "#fff",
+        "--secondary-clr": "#ddd",
+        "--main-clr": "#23cb56",
+        "--hover-clr": "#1c1927",
+        "--border-clr": "#221d31",
+      },
+    }
+
+    let currentTheme = localStorage.getItem("theme") || "light"
+    applyTheme(currentTheme)
+
+    if (themBtn) {
+      themBtn.addEventListener("click", () => {
+        currentTheme = currentTheme == "light" ? "dark" : "light"
+        localStorage.setItem("theme", currentTheme)
+        applyTheme(currentTheme)
+      })
+    } else {
+      console.log("Theme button not found")
+    }
+
+    function applyTheme(themeName) {
+      const theme = themes[themeName]
+      for (let key in theme) {
+        root.style.setProperty(key, theme[key])
+      }
+
+      if (themBtn) {
+        themBtn.innerHTML =
+          themeName === "light"
+            ? '<i class="fa-solid fa-moon"></i>' // Show moon for dark mode
+            : '<i class="fa-solid fa-sun"></i>' // Show sun for light mode
+      }
+    }
+  })
+</script>
+<footer class="footer">
+  <p class="f-content">
+    <span>Roomble</span> Private Limited &copy; 2025 All Right Reversed
+  </p>
+  <p class="f-condition-terms">
+    <a href="/privacy" target="_blank" class="terms-conditions">Privacy</a>
+    <a href="/terms" target="_blank" class="terms-conditions">Terms</a>
+  </p>
+  <div class="f-social-link">
+    <a
+      href="https://www.linkedin.com/in/surajkumarinfo/"
+      target="_blank"
+      title="LinkedIn"
+      ><i class="fa-brands fa-linkedin-in"></i
+    ></a>
+    <a href="https://github.com/OurCodeCampus" target="_blank" title="Github"
+      ><i class="fa-brands fa-github-alt"></i
+    ></a>
+    <a
+      href="https://algoscript.w3spaces.com/"
+      target="_blank"
+      title="Robotics Documentation"
+      ><img src="/images/website.png"
+    /></a>
+  </div>
+</footer>

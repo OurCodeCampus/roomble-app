@@ -1,0 +1,150 @@
+<% layout("/layouts/boilerplate")%>
+
+<body>
+  <div class="form-wrapper-second">
+    <%-include("../includes/messageShow.ejs")%>
+    <h3><%= listing.title %></h3>
+    <img src="<%= listing.image.url %>" alt="listing image" />
+
+    <div class="form-content-container">
+      <p class="form-content" style="color: rgb(4, 177, 246)">
+        Author by <%=listing.owner.username%>
+      </p>
+      <br />
+      <p class="form-content"><%= listing.description %></p>
+      <p class="form-content" style="color: rgb(58, 159, 58); font-weight: 600">
+        &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") :
+        "Price not available" %>
+      </p>
+
+      <p class="form-content"><%= listing.location %></p>
+      <p class="form-content"><b><%= listing.country %></b></p>
+
+      <div class="form-btn-container">
+        <% if(curUser && curUser._id.equals(listing.owner._id)) { %>
+        <a
+          href="/listings/<%= listing._id %>/edit"
+          class="edit-btn scaler-button glow-button"
+          >Edit listing</a
+        >
+        <form
+          action="/listings/<%= listing._id %>?_method=DELETE"
+          method="POST"
+        >
+          <button class="delete-btn scaler-button glow-button">
+            Delete listing
+          </button>
+
+          <%}%>
+        </form>
+      </div>
+    </div>
+    <%if(curUser){%>
+    <div class="reviews-container">
+      <div class="reviews-input-box">
+        <h3>Leave a Review</h3>
+        <form action="/listings/<%= listing._id %>/reviews" method="POST">
+          <div class="form-control">
+            <label for="rating">Rating</label>
+            <fieldset class="starability-slot">
+              <input
+                type="radio"
+                id="no-rate"
+                class="input-no-rate"
+                name="review[rating]"
+                value="1"
+                checked
+                aria-label="No rating."
+              />
+              <input
+                type="radio"
+                id="first-rate1"
+                name="review[rating]"
+                value="1"
+              />
+              <label for="first-rate1" title="Terrible">1 star</label>
+              <input
+                type="radio"
+                id="first-rate2"
+                name="review[rating]"
+                value="2"
+              />
+              <label for="first-rate2" title="Not good">2 stars</label>
+              <input
+                type="radio"
+                id="first-rate3"
+                name="review[rating]"
+                value="3"
+              />
+              <label for="first-rate3" title="Average">3 stars</label>
+              <input
+                type="radio"
+                id="first-rate4"
+                name="review[rating]"
+                value="4"
+              />
+              <label for="first-rate4" title="Very good">4 stars</label>
+              <input
+                type="radio"
+                id="first-rate5"
+                name="review[rating]"
+                value="5"
+              />
+              <label for="first-rate5" title="Amazing">5 stars</label>
+            </fieldset>
+          </div>
+
+          <div class="form-control">
+            <label for="comment">Comments</label>
+            <textarea
+              name="review[comment]"
+              id="comment"
+              rows="10"
+              cols="20"
+              required
+              autocomplete="off"
+            ></textarea>
+          </div>
+
+          <div class="form-btn-container">
+            <button class="form-btn scaler-button glow-button">Submit</button>
+          </div>
+        </form>
+        <h3>All Reviews</h3>
+        <div class="reviews-all-display">
+          <% if (listing.reviews.length === 0) { %>
+          <p style="color: red">No reviews yet. Be the first to review!</p>
+          <% } else { %> <% for (let review of listing.reviews) { %>
+          <div class="reviews-all">
+            <p class="reviews-username">
+              <span class="reviews-username-profile"
+                ><%= review.author.username[0].toUpperCase() %></span
+              >
+              <strong><%= review.author.username %></strong>
+            </p>
+            <p class="starability-result" data-rating="<%=review.rating%>"></p>
+
+            <p class="reviews-comment"><%= review.comment %></p>
+            <% if (curUser && review.author &&
+            review.author._id.equals(curUser._id)) { %>
+            <form
+              action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE"
+              method="POST"
+            >
+              <button class="delete-review-btn scaler-button glow-button">
+                Delete Review
+              </button>
+            </form>
+            <% } %>
+          </div>
+          <% } %> <% } %>
+        </div>
+      </div>
+    </div>
+    <%}%>
+    <div>
+      <h3>Where you'll be</h3>
+      <%-include("../includes/map.ejs")%>
+    </div>
+  </div>
+</body>

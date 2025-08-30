@@ -1,0 +1,640 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- ===================== ABOUT: TRAVEL MASK ===================== -->
+<section class="tm-hero">
+  <%- include("../includes/messageShow.ejs")%>
+  <div class="tm-hero__content">
+    <h1 class="tm-hero__title">About Roomble</h1>
+    <div class="tm-hero__line"></div>
+    <p class="tm-hero__subtitle">
+      Roomble is your modern companion for exploring the world — find authentic
+      stays, curated experiences, and seamless bookings built for today’s
+      travelers.
+    </p>
+  </div>
+  <div class="tm-hero__bg-shape"></div>
+</section>
+
+<!-- ===================== STORY / MISSION ===================== -->
+<section class="tm-section tm-section--light">
+  <div class="tm-container">
+    <div class="tm-grid tm-grid--2">
+      <div class="reveal" data-reveal="up">
+        <h2 class="tm-h2">
+          Our Story
+          <span class="tm-underline"></span>
+        </h2>
+        <p class="tm-p">
+          Roomble started with a simple idea: make travel effortless and
+          meaningful. We bring verified listings, transparent pricing, and
+          helpful tools that let you focus on the journey — not the logistics.
+          From budget trips to bucket-list adventures, we help you compare
+          options, save favorites, and book with confidence.
+        </p>
+        <p class="tm-p">
+          With smart filters, trusted reviews, and secure payments, Roomble
+          ensures your next getaway is safe, simple, and unforgettable.
+        </p>
+      </div>
+      <div class="reveal" data-reveal="up" data-reveal-delay="100">
+        <div class="tm-media">
+          <img
+            src="/images/about.png"
+            alt="Roomble About"
+            class="tm-media__img"
+          />
+          <div class="tm-media__badge">Trusted by Travelers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURE STRIP (6) ===================== -->
+<section class="tm-section">
+  <div class="tm-container">
+    <h2 class="tm-h2 center">
+      What You Get with Roomble
+      <span class="tm-underline"></span>
+    </h2>
+
+    <div class="tm-features">
+      <!-- 1 -->
+      <div class="tm-feature reveal" data-reveal="up">
+        <div class="tm-feature__icon">🔎</div>
+        <h3 class="tm-feature__title">Smart Search</h3>
+        <p class="tm-feature__text">
+          Filter by country, location, price, and amenities to find the perfect
+          stay fast.
+        </p>
+      </div>
+      <!-- 2 -->
+      <div class="tm-feature reveal" data-reveal="up" data-reveal-delay="50">
+        <div class="tm-feature__icon">🧭</div>
+        <h3 class="tm-feature__title">Curated Listings</h3>
+        <p class="tm-feature__text">
+          Verified photos, clear pricing, and honest details — no nasty
+          surprises.
+        </p>
+      </div>
+      <!-- 3 -->
+      <div class="tm-feature reveal" data-reveal="up" data-reveal-delay="100">
+        <div class="tm-feature__icon">🛡️</div>
+        <h3 class="tm-feature__title">Secure Payments</h3>
+        <p class="tm-feature__text">
+          Safe checkout and data protection for worry-free bookings.
+        </p>
+      </div>
+      <!-- 4 -->
+      <div class="tm-feature reveal" data-reveal="up" data-reveal-delay="150">
+        <div class="tm-feature__icon">⭐</div>
+        <h3 class="tm-feature__title">Real Reviews</h3>
+        <p class="tm-feature__text">
+          Community ratings and feedback to guide smarter travel decisions.
+        </p>
+      </div>
+      <!-- 5 -->
+      <div class="tm-feature reveal" data-reveal="up" data-reveal-delay="200">
+        <div class="tm-feature__icon">💬</div>
+        <h3 class="tm-feature__title">Host Messaging</h3>
+        <p class="tm-feature__text">
+          Chat with hosts, ask questions, and confirm details before you book.
+        </p>
+      </div>
+      <!-- 6 -->
+      <div class="tm-feature reveal" data-reveal="up" data-reveal-delay="250">
+        <div class="tm-feature__icon">📍</div>
+        <h3 class="tm-feature__title">Map & Save</h3>
+        <p class="tm-feature__text">
+          Explore on a map and save favorites to plan trips your way.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- animated gradient line between sections -->
+  <div class="tm-divider-line"></div>
+</section>
+
+<!-- ===================== VALUES / HIGHLIGHTS ===================== -->
+<section class="tm-section tm-section--light">
+  <div class="tm-container">
+    <div class="tm-highlights reveal" data-reveal="fade">
+      <div class="tm-highlight">
+        <div class="tm-highlight__num">50K<i class="fa-solid fa-plus"></i></div>
+        <div class="tm-highlight__label">Happy Travelers</div>
+      </div>
+      <div class="tm-highlight">
+        <div class="tm-highlight__num">120<i class="fa-solid fa-plus"></i></div>
+        <div class="tm-highlight__label">Cities Covered</div>
+      </div>
+      <div class="tm-highlight">
+        <div class="tm-highlight__num">4.8<i class="fa-solid fa-star"></i></div>
+        <div class="tm-highlight__label">Avg. Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEEDBACK (ACCORDION) ===================== -->
+<section class="tm-section">
+  <div class="tm-container">
+    <h2 class="tm-h2 center">Traveler Feedback</h2>
+
+    <div class="tm-accordion" id="feedbackAccordion">
+      <!-- Item 1 -->
+      <div class="tm-acc-item reveal" data-reveal="up">
+        <button class="tm-acc-btn" aria-expanded="true">
+          Booking was super smooth!
+          <span class="tm-acc-icon"><i class="fa-solid fa-minus"></i></span>
+        </button>
+        <div class="tm-acc-panel" style="max-height: 200px">
+          <p class="tm-p">
+            Loved the filters and pricing clarity. Found a cozy stay in minutes
+            — exactly what I needed for a quick weekend trip. —
+            <b>Ayush, Delhi</b>
+          </p>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="tm-acc-item reveal" data-reveal="up" data-reveal-delay="60">
+        <button class="tm-acc-btn" aria-expanded="false">
+          Verified photos = zero surprises
+          <span class="tm-acc-icon"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="tm-acc-panel">
+          <p class="tm-p">
+            The listing matched the photos perfectly. Clear, honest, and easy.
+            Will book again! — <b>Riya, Bengaluru</b>
+          </p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="tm-acc-item reveal" data-reveal="up" data-reveal-delay="120">
+        <button class="tm-acc-btn" aria-expanded="false">
+          Great support from hosts
+          <span class="tm-acc-icon"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="tm-acc-panel">
+          <p class="tm-p">
+            Messaging helped confirm check-in early. Seamless experience end to
+            end. — <b>Omar, Dubai</b>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional: Feedback form (compact) -->
+    <form
+      class="tm-form reveal"
+      data-reveal="up"
+      data-reveal-delay="200"
+      action="/feedback"
+      method="POST"
+    >
+      <div class="tm-grid tm-grid--2">
+        <input
+          class="tm-input"
+          type="text"
+          name="name"
+          placeholder="Your Name"
+          required
+        />
+        <input
+          class="tm-input"
+          type="email"
+          name="email"
+          placeholder="Email Address"
+          required
+        />
+      </div>
+      <textarea
+        class="tm-textarea"
+        name="message"
+        rows="4"
+        placeholder="Share your feedback..."
+        required
+      ></textarea>
+      <div class="btn-cont">
+        <button class="tm-btn glow-button" type="submit">
+          Submit Feedback
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== STYLES ===================== -->
+<style>
+  /* Layout helpers */
+  .tm-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .tm-section {
+    padding: 64px 0;
+    background: var(--bg-clr);
+  }
+  .tm-section--light {
+    background: var(--bg-s-clr);
+  }
+  .center {
+    text-align: center;
+  }
+
+  /* Hero */
+  .tm-hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 340px;
+    overflow: hidden;
+    background: var(--bg-clr);
+  }
+  .tm-hero__content {
+    max-width: 820px;
+    text-align: center;
+    padding: 40px 16px;
+    position: relative;
+    color: var(--secondary-clr);
+    z-index: 2;
+  }
+  .tm-hero__title {
+    font-size: clamp(28px, 4vw, 44px);
+    color: var(--primary-clr);
+    margin: 0 0 12px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  .tm-hero__subtitle {
+    color: var(--secondary-clr);
+    font-size: clamp(14px, 2.2vw, 18px);
+  }
+  .tm-hero__line {
+    height: 4px;
+    width: 0;
+    margin: 10px auto 18px;
+    border-radius: 4px;
+    background-image: var(--gradient-clr);
+    animation: lineGrow 1.2s ease forwards;
+  }
+  .tm-hero__bg-shape {
+    position: absolute;
+    inset: auto -60px -80px auto;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(13, 110, 253, 0.12),
+      transparent 70%
+    );
+    filter: blur(6px);
+    animation: floaty 6s ease-in-out infinite;
+  }
+
+  /* Headings + underline line animation on scroll */
+  .tm-h2 {
+    font-size: clamp(22px, 3.5vw, 32px);
+    color: var(--primary-clr);
+    margin: 0 0 14px;
+    font-weight: 800;
+  }
+  .tm-underline {
+    display: block;
+    height: 3px;
+    width: 0;
+    background-image: var(--gradient-clr);
+    border-radius: 3px;
+    margin-top: 6px;
+    transition: width 0.7s ease;
+  }
+  .tm-h2.in-view .tm-underline {
+    width: 84px;
+  }
+
+  .tm-p {
+    color: var(--secondary-clr);
+    line-height: 1.75;
+    margin: 12px 0;
+  }
+
+  /* Grid */
+  .tm-grid {
+    display: grid;
+    gap: 28px;
+  }
+  .tm-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 860px) {
+    .tm-grid--2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Media Block */
+  .tm-media {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+  .tm-media__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tm-media__badge {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    background: var(--primary-clr);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 12px rgba(13, 110, 253, 0.35);
+  }
+
+  /* Features (6) */
+  .tm-features {
+    margin-top: 26px;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tm-feature-title {
+    color: var(--secondary-clr);
+    font-size: var(--middle-middle-font);
+  }
+  @media (max-width: 992px) {
+    .tm-features {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .tm-features {
+      grid-template-columns: 1fr;
+    }
+  }
+  .tm-feature {
+    background: var(--bg-s-clr);
+    border: 1px solid var(--border-clr);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .tm-feature:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+  }
+  .tm-feature__icon {
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+  .tm-feature__title {
+    margin: 0 0 6px;
+    font-weight: 600;
+    font-size: var(--middle-large-font);
+    color: var(--secondary-clr);
+  }
+  .tm-feature__text {
+    margin: 0;
+    color: var(--secondary-clr);
+    font-size: var(--small-middle-font);
+    line-height: 1.65;
+  }
+
+  /* Divider animated line */
+  .tm-divider-line {
+    width: 0;
+    height: 3px;
+    margin: 40px auto 0;
+    background-image: var(--gradient-clr);
+    border-radius: 3px;
+    animation: lineGrow 1.2s 0.2s ease forwards;
+  }
+
+  /* Highlights */
+  .tm-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    text-align: center;
+    background: var(--bg-s-clr);
+    border: 1px solid var(--border-clr);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  }
+  @media (max-width: 700px) {
+    .tm-highlights {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+  .tm-highlight__num {
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 800;
+    color: var(--secondary-clr);
+  }
+  .tm-highlight__label {
+    color: var(--main-clr);
+    font-size: var(--small-middle-font);
+  }
+
+  /* Accordion */
+  .tm-accordion {
+    max-width: 820px;
+    margin: 22px auto 0;
+  }
+  .tm-acc-item {
+    border: 1px solid var(--border-clr);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    margin-bottom: 10px;
+  }
+  .tm-acc-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--bg-s-clr);
+    padding: 2rem 2.5rem;
+    border: none;
+    outline: none;
+    font-weight: 500;
+    font-size: var(--middle-small-font);
+    color: var(--secondary-clr);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .tm-acc-btn:hover {
+    background: var(--hover-clr);
+  }
+  .tm-acc-icon {
+    font-weight: 800;
+    color: var(--main-clr);
+  }
+  .tm-acc-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    padding: 0 18px;
+    background: var(--bg-s-clr);
+  }
+  .tm-acc-panel .tm-p {
+    margin: 12px 0 16px;
+    font-size: var(--small-middle-font);
+  }
+
+  /* Form */
+  .tm-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 820px;
+    margin: 16px auto 0;
+    margin-top: 5rem;
+  }
+  .tm-input,
+  .tm-textarea {
+    width: 100%;
+    padding: 1.8rem 14px;
+    border: 1px solid var(--border-clr);
+    border-radius: 10px;
+    font-size: var(--small-middle-font);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--bg-s-clr);
+    border: 2px solid var(--border-clr);
+  }
+  .tm-input:focus,
+  .tm-textarea:focus {
+    border-color: var(--border-clr);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+  }
+  .btn-cont {
+    text-align: right;
+  }
+  .tm-btn {
+    margin-top: 10px;
+    background-color: var(--main-clr);
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .tm-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal[data-reveal="fade"] {
+    transform: none;
+  }
+  .reveal[data-reveal="up"] {
+    transform: translateY(18px);
+  }
+
+  /* Animations */
+  @keyframes lineGrow {
+    from {
+      width: 0;
+    }
+    to {
+      width: 120px;
+    }
+  }
+  @keyframes floaty {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(-8px, 10px);
+    }
+  }
+</style>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+  // IntersectionObserver for scroll reveal
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const el = entry.target
+        if (entry.isIntersecting) {
+          el.classList.add("in-view")
+          // animate underline when heading enters
+          if (el.classList.contains("tm-h2")) {
+            el.classList.add("in-view")
+          }
+          io.unobserve(el)
+        }
+      })
+    },
+    { threshold: 0.15 }
+  )
+
+  document.querySelectorAll(".reveal, .tm-h2").forEach((el) => io.observe(el))
+
+  // Accordion
+  const accItems = document.querySelectorAll(".tm-acc-item")
+  accItems.forEach((item, idx) => {
+    const btn = item.querySelector(".tm-acc-btn")
+    const panel = item.querySelector(".tm-acc-panel")
+    const icon = item.querySelector(".tm-acc-icon")
+
+    // Open first by default (already styled inline)
+    if (idx !== 0) {
+      panel.style.maxHeight = 0
+      btn.setAttribute("aria-expanded", "false")
+      icon.textContent = "+"
+    }
+
+    btn.addEventListener("click", () => {
+      const isOpen = btn.getAttribute("aria-expanded") === "true"
+
+      // Close all others (single-open behavior)
+      accItems.forEach((it) => {
+        const b = it.querySelector(".tm-acc-btn")
+        const p = it.querySelector(".tm-acc-panel")
+        const i = it.querySelector(".tm-acc-icon")
+        b.setAttribute("aria-expanded", "false")
+        i.textContent = "+"
+        p.style.maxHeight = 0
+      })
+
+      if (!isOpen) {
+        btn.setAttribute("aria-expanded", "true")
+        icon.textContent = "–"
+        panel.style.maxHeight = panel.scrollHeight + "px"
+      } else {
+        btn.setAttribute("aria-expanded", "false")
+        icon.textContent = "+"
+        panel.style.maxHeight = 0
+      }
+    })
+  })
+</script>

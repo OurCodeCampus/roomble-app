@@ -1,0 +1,107 @@
+<header class="header">
+  <nav class="navigation-bar">
+    <a href="#" class="logo-set">
+      <img src="/images/logo-img.png" alt="logo set" class="logo-set-img" />
+      <h4 class="logo-set-text">Roomble</h4>
+    </a>
+
+    <!--menu button -->
+    <button class="hamburger-show-btn"><i class="fa-solid fa-bars"></i></button>
+
+    <div class="hamburger">
+      <!--- cross button-->
+      <button class="hamburger-hide-btn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <ul class="nav-list">
+        <li class="nav-list-item">
+          <a href="/" class="nav-link"
+            ><i class="fa-solid fa-location-arrow"></i>Explore</a
+          >
+        </li>
+        <li class="nav-list-item">
+          <a href="/listings/new" class="nav-link"
+            ><i class="fa-solid fa-circle-plus"></i>Add Listing</a
+          >
+        </li>
+        <li class="nav-list-item">
+          <a href="/about" class="nav-link"
+            ><i class="fa-solid fa-address-card"></i>About</a
+          >
+        </li>
+        <li class="nav-list-item">
+          <a href="/contact" class="nav-link"
+            ><i class="fa-solid fa-address-book"></i>Contact</a
+          >
+        </li>
+
+        <!-- User Profile Section -->
+        <li class="nav-list-item">
+          <span class="user-profile-button">
+            <% if (curUser) { %> <%= curUser.username ?
+            curUser.username.charAt(0).toUpperCase() : "U" %> <% } else { %>
+            <i class="fa-solid fa-user"></i>
+            <% } %>
+          </span>
+
+          <ul class="sub-nav-list">
+            <div class="user-profile-photo">
+              <% if (!curUser) { %>
+              <span class="user-profile-show"
+                ><i class="fa-solid fa-user"></i
+              ></span>
+              <p class="user-profile-name">Guest</p>
+              <% } else { %>
+              <span class="user-profile-show"
+                ><%= curUser.username ? curUser.username.charAt(0).toUpperCase()
+                : "U" %></span
+              >
+              <p class="user-profile-name"><%= curUser.username %></p>
+              <marquee
+                direction="left"
+                delay="1000"
+                onmouseenter="this.stop()"
+                onmouseleave="this.start()"
+                ><%= curUser.email %></marquee
+              >
+              <% } %>
+            </div>
+
+            <% if (!curUser) { %>
+            <li class="nav-list-item">
+              <a href="/signup" class="nav-link"
+                ><i class="fa-solid fa-user-plus"></i>Signup</a
+              >
+            </li>
+            <li class="nav-list-item">
+              <a href="/login" class="nav-link"
+                ><i class="fa-solid fa-arrow-right-to-bracket"></i>Login</a
+              >
+            </li>
+            <% } else { %>
+            <li class="nav-list-item">
+              <a href="/logout" class="nav-link"
+                ><i class="fa-solid fa-arrow-right-from-bracket"></i>Logout</a
+              >
+            </li>
+            <% } %>
+
+            <li class="nav-list-item">
+              <a href="#" class="nav-link"
+                ><i class="fa-solid fa-user-gear"></i>Setting</a
+              >
+            </li>
+          </ul>
+        </li>
+
+        <!-- Theme Button -->
+        <li class="nav-list-item">
+          <button class="theme-btn" id="toggle-theme-btn">
+            <i class="fa-solid fa-sun"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>

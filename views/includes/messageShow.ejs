@@ -1,0 +1,37 @@
+<% if (success.length > 0 || error.length > 0) { %>
+<div
+  id="flash"
+  class="flash-message <%= success.length ? 'flash-success' : 'flash-error' %>"
+>
+  <div class="flash-progress-bar">
+    <div id="progress" class="flash-progress"></div>
+  </div>
+  <span id="flash-text"><%= success.length ? success[0] : error[0] %></span>
+</div>
+
+<script>
+  const flash = document.getElementById("flash");
+  const progress = document.getElementById("progress");
+
+  if (flash) {
+    setTimeout(() => {
+      flash.style.top = "20px";
+      flash.style.opacity = 1;
+
+      if (progress) {
+        progress.style.width = "100%";
+        setTimeout(() => {
+          progress.style.transition = "width 5s linear"; // 5 second
+          progress.style.width = "0%";
+        }, 50);
+      }
+
+      setTimeout(() => {
+        flash.style.top = "-100px";
+        flash.style.opacity = 0;
+      }, 5000); // 5 second
+    }, 100);
+  }
+</script>
+
+<% } %>

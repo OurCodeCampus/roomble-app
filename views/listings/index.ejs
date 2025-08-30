@@ -1,0 +1,231 @@
+<% layout("/layouts/boilerplate")%>
+
+<body>
+  <div class="box-wrapper">
+    <%- include("../includes/messageShow.ejs")%>
+    <div class="filter-bar wrapper">
+      <!-- Search Box -->
+      <input
+        type="text"
+        id="searchBox"
+        placeholder="Search by title..."
+        onkeyup="applyFilters()"
+      />
+
+      <div class="filtered-bar">
+        <!-- Country Dropdown -->
+        <select
+          id="countryFilter"
+          onchange="updateLocationOptions(); applyFilters()"
+        >
+          <option value="">Select Country</option>
+          <% let countries = [...new Set(allListings.map(l => l.country))]; %>
+          <% countries.forEach(c => { %>
+          <option value="<%= c %>"><%= c %></option>
+          <% }) %>
+        </select>
+
+        <!-- Location Dropdown (Dynamic based on country) -->
+        <select id="locationFilter" onchange="applyFilters()" disabled>
+          <option value="">Select Location</option>
+        </select>
+
+        <!-- Sort by Price -->
+        <select id="sortFilter" onchange="applyFilters()">
+          <option value="">Sort by Price</option>
+          <option value="low">Low to High</option>
+          <option value="high">High to Low</option>
+        </select>
+
+        <!-- Reset Filters Button -->
+        <button onclick="resetFilters()" class="glow-button scaler-button">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+
+    <!-- Listings -->
+    <div class="wrapper listing-body" id="listingContainer">
+      <% for(let listing of allListings) { %>
+      <div
+        class="listing-card"
+        data-title="<%= listing.title.toLowerCase() %>"
+        data-country="<%= listing.country %>"
+        data-location="<%= listing.location %>"
+        data-price="<%= listing.price %>"
+      >
+        <a href="/listings/<%=listing._id%>">
+          <img
+            src="<%=listing.image.url%>"
+            alt="listing image"
+            class="listing-img"
+          />
+          <h5 class="listing-title"><%=listing.title%></h5>
+          <p class="listing-price">
+            &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") :
+            "N/A" %> / 2 nights
+          </p>
+          <p class="listing-meta">
+            <%= listing.country %> - <%= listing.location %>
+          </p>
+        </a>
+      </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- JS Filtering Logic -->
+  <script>
+    function applyFilters() {
+      let search = document.getElementById("searchBox").value.toLowerCase()
+      let country = document.getElementById("countryFilter").value
+      let location = document.getElementById("locationFilter").value
+      let sort = document.getElementById("sortFilter").value
+
+      let listings = Array.from(document.querySelectorAll(".listing-card"))
+
+      listings.forEach((listing) => {
+        let title = listing.dataset.title
+        let c = listing.dataset.country
+        let l = listing.dataset.location
+
+        if (
+          (search && !title.includes(search)) ||
+          (country && c !== country) ||
+          (location && l !== location)
+        ) {
+          listing.style.display = "none"
+        } else {
+          listing.style.display = "block"
+        }
+      })
+
+      // Sorting by Price
+      if (sort) {
+        let container = document.getElementById("listingContainer")
+        let sorted = listings.sort((a, b) => {
+          let priceA = parseInt(a.dataset.price) || 0
+          let priceB = parseInt(b.dataset.price) || 0
+          return sort === "low" ? priceA - priceB : priceB - priceA
+        })
+        sorted.forEach((el) => container.appendChild(el))
+      }
+    }
+
+    function updateLocationOptions() {
+      let country = document.getElementById("countryFilter").value
+      let locationSelect = document.getElementById("locationFilter")
+      locationSelect.innerHTML = '<option value="">Select Location</option>'
+      locationSelect.disabled = !country
+
+      if (country) {
+        let listings = Array.from(document.querySelectorAll(".listing-card"))
+        let locations = [
+          ...new Set(
+            listings
+              .filter((l) => l.dataset.country === country)
+              .map((l) => l.dataset.location)
+          ),
+        ]
+        locations.forEach((loc) => {
+          let opt = document.createElement("option")
+          opt.value = loc
+          opt.textContent = loc
+          locationSelect.appendChild(opt)
+        })
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById("searchBox").value = ""
+      document.getElementById("countryFilter").value = ""
+      document.getElementById("locationFilter").value = ""
+      document.getElementById("locationFilter").disabled = true
+      document.getElementById("sortFilter").value = ""
+      applyFilters()
+    }
+  </script>
+
+  <!-- CSS Styling -->
+  <style>
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      margin-top: 8rem;
+      background-color: var(--bg-s-clr);
+      border: 2px solid var(--border-clr);
+      padding: 2rem;
+      border-radius: 2rem;
+    }
+    .filtered-bar {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .filter-bar select,
+    .filter-bar button {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .filter-bar input {
+      width: 40rem;
+      padding: 1.5rem 2rem;
+      border: 1px solid #ccc;
+      border-radius: 50px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 2rem;
+    }
+    .filter-bar button {
+      background: #ff6600;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .filter-bar button:hover {
+      background: #e65c00;
+    }
+    .listing-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 15px;
+    }
+    .listing-card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      background: white;
+      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .listing-card:hover {
+      transform: scale(1.03);
+    }
+    .listing-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .listing-title {
+      margin: 10px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .listing-price,
+    .listing-meta {
+      margin: 0 10px 10px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</body>
